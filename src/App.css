@@ -285,7 +285,7 @@ footer { margin-top: 50px; padding: 30px 20px; border-top: 1px solid rgba(123, 1
 @keyframes swim { 0%, 100% { margin: 0; } 25% { margin: 25px 20px -20px -20px; } 50% { margin: -35px -20px 20px 20px; } 75% { margin: -10px 25px 10px -25px; } }
 
 @media (max-width: 992px) {
-  header { border-radius: 30px; align-items: flex-start; }
+  header { border-radius: 30px; align-items: center; }
   .logo { font-size: 1.25rem; }
   .logo i { font-size: 1.7rem; }
   .nav-link { padding: 8px 12px; }
@@ -297,29 +297,75 @@ footer { margin-top: 50px; padding: 30px 20px; border-top: 1px solid rgba(123, 1
 
 @media (max-width: 768px) {
   .container { padding: 12px; }
-  header { flex-direction: column; align-items: center; border-radius: 22px; }
-  nav, nav ul { width: 100%; }
-  nav ul { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .nav-link { width: 100%; }
-  .logo { font-size: 1.15rem; }
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 22px;
+  }
+  .logo {
+    grid-column: 1;
+    justify-self: start;
+    min-width: 0;
+    gap: 7px;
+    font-size: clamp(.85rem, 3.8vw, 1.1rem);
+  }
+  .logo i { font-size: 1.45rem; }
+  .logo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .theme-toggle {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 8px 10px;
+  }
+  nav { grid-column: 1 / -1; width: 100%; }
+  nav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 6px; }
+  .nav-link { width: 100%; padding: 8px 4px; font-size: .88rem; text-align: center; }
   .desktop-emoji { display: none; }
   .hero { padding: 42px 16px; border-radius: 28px; }
   .hero h1 { font-size: 2.25rem; }
   .page-title { padding: 30px 15px; border-radius: 25px; }
   .service-card { min-height: 0; }
-  .jellyfish { width: 90px; height: 150px; }
-  .jellyfish-eyes { gap: 12px; padding-top: 30px; }
+  .jellyfish { z-index: 21; width: 72px; height: 110px; opacity: .3; }
+  .jellyfish-eyes { gap: 12px; padding-top: 26px; }
   .jellyfish-eyes i { width: 7px; height: 7px; }
 }
 
 @media (max-width: 480px) {
-  nav ul { grid-template-columns: repeat(2, 1fr); }
-  .hero h1 { font-size: 1.85rem; }
-  .tagline { font-size: .95rem; }
-  .catchphrase { font-size: .85rem; }
-  .about-content, .founder-card, .contact-info, .contact-form { padding: 22px; }
+  .container { padding: 9px; }
+  header { gap: 10px; padding: 12px; }
+  .logo { font-size: .9rem; }
+  .logo i { font-size: 1.3rem; }
+  .theme-toggle { gap: 6px; padding: 7px 9px; font-size: .85rem; }
+  .nav-link { font-size: .82rem; }
+  .hero { margin: 14px 0; padding: 34px 14px; border-radius: 24px; }
+  .hero h1 { font-size: clamp(1.65rem, 8vw, 2rem); }
+  .tagline { font-size: .92rem; }
+  .catchphrase { padding: 12px; font-size: .82rem; line-height: 1.5; }
+  .cta-button { max-width: 100%; padding: 12px 18px; font-size: .92rem; }
+  .page-title { margin: 14px 0 24px; padding: 26px 12px; }
+  .page-title h1 { font-size: clamp(1.7rem, 8vw, 2.25rem); }
+  .page-subtitle { font-size: .95rem; }
+  .services-home, .services-section, .portfolio-section { gap: 16px; margin: 24px 0; }
+  .services-section, .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
+  .service-card { padding: 22px 18px; }
+  .portfolio-grid { gap: 16px; }
+  .portfolio-content { padding: 20px; }
+  .about-content, .founder-card, .contact-info, .contact-form { padding: 18px; }
+  .contact-section { gap: 16px; margin: 24px 0; }
   .footer-links { flex-direction: column; gap: 8px; }
-  .jellyfish { display: none; }
+  .jellyfish { width: 52px; height: 80px; opacity: .28; }
+  .jellyfish-body { border-width: 2px; }
+  .jellyfish-eyes { gap: 8px; padding-top: 18px; }
+  .jellyfish-eyes i { width: 5px; height: 5px; }
+  .jellyfish-tentacles i { width: 3px; }
+  .jellyfish-1 { left: -18px; top: 16%; transform: none; }
+  .jellyfish-2 { right: -18px; top: 40%; transform: scale(.8); }
+  .jellyfish-3 { left: -18px; top: 66%; transform: scale(.65); }
+  .jellyfish-4 { right: -18px; top: auto; bottom: 6%; transform: scale(.55); }
+  .jellyfish-5, .jellyfish-6, .jellyfish-7, .jellyfish-8 { display: none; }
 }
 
 @media print {
@@ -400,13 +446,7 @@ footer { margin-top: 50px; padding: 30px 20px; border-top: 1px solid rgba(123, 1
 .app-shell[data-theme='light'] select.form-control option { color: #28213d; }
 .app-shell[data-theme='light'] footer { border-color: rgba(99, 73, 190, .2); }
 .app-shell[data-theme='light'] .jellyfish { opacity: .2; }
-
-@media (max-width: 992px) {
-  header { flex-wrap: wrap; }
-  .theme-toggle { margin-left: auto; }
-}
-
-@media (max-width: 768px) {
-  header { align-items: center; }
-  .theme-toggle { position: absolute; top: 16px; right: 16px; }
+@media (max-width: 480px) {
+  .app-shell[data-theme='dark'] .jellyfish { opacity: .32; }
+  .app-shell[data-theme='light'] .jellyfish { opacity: .27; }
 }
