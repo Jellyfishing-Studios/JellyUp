@@ -12,6 +12,10 @@ A React website for Jellyfishing Studios, built with Vite.
 
 The theme follows the operating system by default. Use the theme button to switch manually; that choice is saved in the browser.
 
+## Hosting
+
+The site is published at https://jellyfishing-studios.github.io/JellyUp/ by GitHub Actions whenever changes are pushed to `main`.
+
 ## Development
 
 ```sh
