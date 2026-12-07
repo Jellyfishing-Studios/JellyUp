@@ -13,16 +13,16 @@ const mottoPhrases = [
 ]
 
 const homeServices = [
-  { icon: 'fa-globe', title: 'Robust Websites', text: 'We build stunning, high-performance websites that work flawlessly across all devices. Our sites are optimized for speed, SEO, and user experience.', price: 'From $30' },
-  { icon: 'fa-laptop-code', title: 'Web Applications', text: 'Custom web applications that solve complex business problems. Scalable, secure, and built with the latest technologies.', price: 'From $150' },
-  { icon: 'fa-mobile-alt', title: 'Mobile Apps', text: 'Native and cross-platform mobile applications for iOS and Android. Intuitive designs with powerful functionality.', price: 'From $200' },
+  { icon: 'fa-globe', title: 'Robust Websites', text: 'We build stunning, high-performance websites that work flawlessly across all devices. Our sites are optimized for speed, SEO, and user experience.', price: 'From $250' },
+  { icon: 'fa-laptop-code', title: 'Web Applications', text: 'Custom web applications that solve complex business problems. Scalable, secure, and built with the latest technologies.', price: 'From $1,200' },
+  { icon: 'fa-mobile-alt', title: 'Mobile Apps', text: 'Native and cross-platform mobile applications for iOS and Android. Intuitive designs with powerful functionality.', price: 'From $1,500' },
 ]
 
 const services = [
   ...homeServices,
-  { icon: 'fa-shopping-cart', title: 'E-commerce Solutions', text: 'Complete online store setups with payment integration, inventory management, and responsive design to maximize sales.', price: 'From $250' },
-  { icon: 'fa-search', title: 'SEO & Digital Marketing', text: 'Improve your online visibility with comprehensive SEO services and digital marketing strategies that drive real results.', price: 'From $100/month' },
-  { icon: 'fa-tools', title: 'Maintenance & Support', text: 'Ongoing website maintenance, security updates, and technical support to keep your digital presence running smoothly.', price: 'From $50/month' },
+  { icon: 'fa-shopping-cart', title: 'E-commerce Solutions', text: 'Complete online store setups with payment integration, inventory management, and responsive design to maximize sales.', price: 'From $600' },
+  { icon: 'fa-search', title: 'SEO & Digital Marketing', text: 'Improve your online visibility with comprehensive SEO services and digital marketing strategies that drive real results.', price: 'From $250/month' },
+  { icon: 'fa-tools', title: 'Maintenance & Support', text: 'Ongoing website maintenance, security updates, and technical support to keep your digital presence running smoothly.', price: 'From $75/month' },
 ]
 
 const portfolio = [
@@ -178,7 +178,7 @@ function App() {
               <button className="catchphrase" type="button" onClick={() => setMottoIndex((mottoIndex + 1) % mottoPhrases.length)}>
                 <i className="fas fa-quote-left" /> "{mottoPhrases[mottoIndex]}" <i className="fas fa-quote-right" />
               </button>
-              <button type="button" className="cta-button" onClick={() => showPage('contact')}>Start Your Project From $30</button>
+              <button type="button" className="cta-button" onClick={() => showPage('contact')}>Start Your Project From $250</button>
             </section>
             <section className="services-home">{homeServices.map((service) => <ServiceCard service={service} key={service.title} />)}</section>
           </main>
@@ -187,6 +187,7 @@ function App() {
         {page === 'services' && (
           <main>
             <PageTitle title="Our Services" subtitle="We offer a full spectrum of digital solutions to help your business thrive in the digital ocean." />
+            <p className="pricing-note">Starting prices are in USD. Final quotes depend on project scope and requirements.</p>
             <section className="services-section">{services.map((service) => <ServiceCard service={service} key={service.title} />)}</section>
           </main>
         )}
